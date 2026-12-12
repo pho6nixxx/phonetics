@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Формирование фонетических навыков на уроке ИЯ</title>
+<style>
+:root{
+  --lavender:#F7D9FC; --gold:#FAB940; --rose:#C2286B;
+  --bordeaux:#5B1C2E; --amethyst:#25104D;
+}
+
+/* ===== СВЕТЛАЯ ТЕМА (по умолчанию) ===== */
+[data-theme="light"]{
+  --bg: linear-gradient(135deg, #F7D9FC 0%, #FFF5F9 50%, #FFF9E6 100%);
+  --card-bg: #FFFFFF;
+  --card-border: rgba(194,40,107,.2);
+  --text-main: #25104D;
+  --text-muted: #6B4A7A;
+  --text-title: #C2286B;
+  --input-bg: #FFFFFF;
+  --input-border: #C2286B;
+  --input-text: #25104D;
+  --input-placeholder: #9B7AA8;
+  --header-bg: #FFFFFF;
+  --progress-bg: rgba(194,40,107,.1);
+  --progress-fill: linear-gradient(90deg,#C2286B,#FAB940);
+  --task-border: #C2286B;
+  --task-bg: #FFFFFF;
+  --fill-bg: rgba(247,217,252,.3);
+  --mc-bg: rgba(247,217,252,.25);
+  --mc-border: rgba(194,40,107,.3);
+  --mc-hover: #FAB940;
+  --mc-selected: rgba(250,185,64,.2);
+  --mc-correct: rgba(107,175,107,.15);
+  --mc-wrong: rgba(224,112,112,.15);
+  --match-bg: rgba(247,217,252,.25);
+  --order-bg: rgba(247,217,252,.25);
+  --neg-bg: rgba(247,217,252,.3);
+  --tree-bg: rgba(247,217,252,.3);
+  --tree-node-bg: #FFFFFF;
+  --tree-node-blank: rgba(247,217,252,.5);
+  --flask-bg: linear-gradient(135deg,rgba(247,217,252,.6),rgba(255,249,230,.6));
+  --flask-border: rgba(194,40,107,.3);
+  --achievement-bg: #FAB940;
+  --achievement-text: #25104D;
+  --btn-main-bg: #C2286B; --btn-main-text: #fff;
+  --btn-secondary-bg: #FAB940; --btn-secondary-text: #25104D;
+  --btn-ghost-bg: rgba(247,217,252,.4); --btn-ghost-text: #C2286B; --btn-ghost-border: #C2286B;
+  --btn-sun-bg: #FAB940; --btn-sun-text: #25104D;
+  --btn-green-bg: #6BAF6B; --btn-green-text: #fff;
+  --btn-bordeaux-bg: #5B1C2E; --btn-bordeaux-text: #F7D9FC; --btn-bordeaux-border: #FAB940;
+  --btn-amethyst-bg: #25104D; --btn-amethyst-text: #F7D9FC; --btn-amethyst-border: #C2286B;
+  --checkbox-bg: #FFFFFF; --checkbox-border: #C2286B; --checkbox-text: #FAB940;
+  --feedback-ok-bg: rgba(107,175,107,.15); --feedback-ok-border: #6BAF6B; --feedback-ok-text: #2D5A2D;
+  --feedback-bad-bg: rgba(224,112,112,.15); --feedback-bad-border: #E07070; --feedback-bad-text: #8B1A1A;
+  --feedback-info-bg: rgba(250,185,64,.15); --feedback-info-border: #FAB940; --feedback-info-text: #8B6914;
+  --table-header: #C2286B; --table-header-text: #fff;
+  --table-row-border: rgba(194,40,107,.15);
+  --table-me: rgba(194,40,107,.1);
+  --shadow: 0 6px 20px rgba(37,16,77,.1);
+}
+
+/* ===== ТЁМНАЯ ТЕМА ===== */
+[data-theme="dark"]{
+  --bg: linear-gradient(135deg,#25104D 0%,#5B1C2E 50%,#25104D 100%);
+  --card-bg: #3A1540;
+  --card-border: rgba(194,40,107,.3);
+  --text-main: #F7D9FC;
+  --text-muted: #D4B8E0;
+  --text-title: #FAB940;
+  --input-bg: #25104D;
+  --input-border: #C2286B;
+  --input-text: #F7D9FC;
+  --input-placeholder: #D4B8E0;
+  --header-bg: #3A1540;
+  --progress-bg: rgba(247,217,252,.15);
+  --progress-fill: linear-gradient(90deg,#C2286B,#FAB940);
+  --task-border: #C2286B;
+  --task-bg: #3A1540;
+  --fill-bg: rgba(247,217,252,.08);
+  --mc-bg: rgba(247,217,252,.08);
+  --mc-border: rgba(194,40,107,.3);
+  --mc-hover: #FAB940;
+  --mc-selected: rgba(250,185,64,.15);
+  --mc-correct: rgba(107,175,107,.15);
+  --mc-wrong: rgba(224,112,112,.15);
+  --match-bg: rgba(247,217,252,.08);
+  --order-bg: rgba(247,217,252,.08);
+  --neg-bg: rgba(247,217,252,.08);
+  --tree-bg: rgba(247,217,252,.08);
+  --tree-node-bg: #25104D;
+  --tree-node-blank: rgba(37,16,77,.5);
+  --flask-bg: linear-gradient(135deg,rgba(91,28,46,.5),rgba(37,16,77,.5));
+  --flask-border: rgba(194,40,107,.3);
+  --achievement-bg: #FAB940;
+  --achievement-text: #25104D;
+  --btn-main-bg: #C2286B; --btn-main-text: #fff;
+  --btn-secondary-bg: #FAB940; --btn-secondary-text: #25104D;
+  --btn-ghost-bg: rgba(247,217,252,.1); --btn-ghost-text: #F7D9FC; --btn-ghost-border: #C2286B;
+  --btn-sun-bg: #FAB940; --btn-sun-text: #25104D;
+  --btn-green-bg: #6BAF6B; --btn-green-text: #25104D;
+  --btn-bordeaux-bg: #5B1C2E; --btn-bordeaux-text: #F7D9FC; --btn-bordeaux-border: #FAB940;
+  --btn-amethyst-bg: #25104D; --btn-amethyst-text: #F7D9FC; --btn-amethyst-border: #C2286B;
+  --checkbox-bg: #25104D; --checkbox-border: #C2286B; --checkbox-text: #FAB940;
+  --feedback-ok-bg: rgba(107,175,107,.2); --feedback-ok-border: #6BAF6B; --feedback-ok-text: #D4EDDA;
+  --feedback-bad-bg: rgba(224,112,112,.2); --feedback-bad-border: #E07070; --feedback-bad-text: #FFD6D6;
+  --feedback-info-bg: rgba(250,185,64,.15); --feedback-info-border: #FAB940; --feedback-info-text: #FAB940;
+  --table-header: #C2286B; --table-header-text: #fff;
+  --table-row-border: rgba(247,217,252,.15);
+  --table-me: rgba(194,40,107,.2);
+  --shadow: 0 6px 20px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);
+  min-height:100vh; color:var(--text-main); line-height:1.5;
+  padding:16px; font-size:16px;
+  transition: background .3s, color .3s;
+}
+.wrap{max-width:900px;margin:0 auto;}
+h1{font-size:1.8rem;margin:0 0 8px;color:var(--text-title);}
+h2{font-size:1.3rem;margin:0 0 12px;color:var(--text-main);}
+h3{font-size:1.1rem;margin:0 0 8px;color:var(--text-title);}
+p{margin:0 0 10px;}
+.hidden{display:none !important;}
+.card{
+  background:var(--card-bg); border-radius:18px; padding:20px;
+  box-shadow:var(--shadow); margin-bottom:16px;
+  border:2px solid var(--card-border);
+  transition: background .3s, border-color .3s;
+}
+.muted{color:var(--text-muted);font-size:.9rem;}
+.small{font-size:.88rem;}
+.center{text-align:center;}
+.row{display:flex;gap:10px;flex-wrap:wrap;}
+.row > *{flex:1 1 140px;}
+
+button{
+  font-family:inherit;font-size:1rem;font-weight:600;
+  border:none;border-radius:14px;padding:14px 18px;cursor:pointer;
+  min-height:48px; transition:transform .08s ease,filter .15s ease;
+  touch-action:manipulation;
+}
+button:active{transform:scale(.98);}
+button:disabled{opacity:.5;cursor:default;}
+.btn-main{background:var(--btn-main-bg);color:var(--btn-main-text);width:100%;}
+.btn-main:hover{filter:brightness(1.15);}
+.btn-secondary{background:var(--btn-secondary-bg);color:var(--btn-secondary-text);}
+.btn-ghost{background:var(--btn-ghost-bg);color:var(--btn-ghost-text);border:2px solid var(--btn-ghost-border);}
+.btn-sun{background:var(--btn-sun-bg);color:var(--btn-sun-text);}
+.btn-green{background:var(--btn-green-bg);color:var(--btn-green-text);}
+.btn-bordeaux{background:var(--btn-bordeaux-bg);color:var(--btn-bordeaux-text);border:2px solid var(--btn-bordeaux-border);}
+.btn-amethyst{background:var(--btn-amethyst-bg);color:var(--btn-amethyst-text);border:2px solid var(--btn-amethyst-border);}
+.btn-small{padding:10px 14px;min-height:42px;font-size:.9rem;}
+.btn-link{background:none;color:var(--text-muted);text-decoration:underline;font-size:.85rem;padding:8px;min-height:auto;font-weight:500;}
+
+input[type=text],input[type=password],textarea{
+  font-family:inherit;font-size:16px;width:100%;
+  padding:13px 14px;border:2px solid var(--input-border);border-radius:12px;
+  background:var(--input-bg);color:var(--input-text);min-height:48px;
+  transition: background .3s, color .3s, border-color .3s;
+}
+input::placeholder{color:var(--input-placeholder);}
+input:focus,textarea:focus{outline:none;border-color:var(--gold);}
+
+.header{
+  display:flex;align-items:center;gap:12px;margin-bottom:20px;
+  padding:12px;background:var(--header-bg);border-radius:14px;
+  box-shadow:var(--shadow);border:2px solid var(--card-border);
+  transition: background .3s;
+}
+.header .logo{
+  width:48px;height:48px;border-radius:12px;
+  background:linear-gradient(135deg,var(--rose),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;color:#fff;flex-shrink:0;
+}
+.header-text{flex:1;}
+.header-text .title{font-weight:700;font-size:1.05rem;color:var(--text-main);}
+.theme-toggle{
+  width:44px;height:44px;border-radius:50%;border:2px solid var(--card-border);
+  background:var(--card-bg);cursor:pointer;font-size:1.3rem;
+  display:flex;align-items:center;justify-content:center;
+  transition: all .3s;
+}
+.theme-toggle:hover{border-color:var(--gold);transform:scale(1.05);}
+
+.progress-bar{height:8px;background:var(--progress-bg);border-radius:99px;overflow:hidden;margin-bottom:12px;}
+.progress-fill{height:100%;background:var(--progress-fill);border-radius:99px;transition:width .3s ease;}
+.progress-info{display:flex;justify-content:space-between;font-size:.85rem;color:var(--text-muted);margin-bottom:12px;}
+
+.task-card{
+  background:var(--task-bg); border-radius:18px; padding:20px;
+  box-shadow:var(--shadow); margin-bottom:16px;
+  border-left:5px solid var(--task-border);
+  transition: background .3s;
+}
+.task-title{font-weight:700;color:var(--text-title);margin-bottom:8px;font-size:1.15rem;}
+.task-hint{font-size:.95rem;color:var(--text-muted);margin-bottom:16px;font-style:italic;}
+
+.fill-text{font-size:1.05rem;line-height:1.8;margin-bottom:16px;padding:16px;background:var(--fill-bg);border-radius:12px;border:1px solid var(--card-border);}
+.fill-blank-input{
+  display:inline-block;min-width:130px;padding:6px 10px;margin:0 4px;
+  border:2px dashed var(--rose);background:var(--input-bg);border-radius:6px;
+  text-align:center;font-weight:600;color:var(--input-text);font-size:1rem;
+}
+.fill-blank-input.correct{border-color:#6BAF6B;background:rgba(107,175,107,.2);color:#2D5A2D;}
+[data-theme="dark"] .fill-blank-input.correct{color:#D4EDDA;}
+.fill-blank-input.wrong{border-color:#E07070;background:rgba(224,112,112,.2);color:#8B1A1A;}
+[data-theme="dark"] .fill-blank-input.wrong{color:#FFD6D6;}
+
+.mc-list{display:flex;flex-direction:column;gap:10px;}
+.mc-item{
+  padding:14px 16px;background:var(--mc-bg);border:2px solid var(--mc-border);
+  border-radius:12px;cursor:pointer;display:flex;align-items:flex-start;gap:12px;transition:all .15s;
+}
+.mc-item:hover{border-color:var(--mc-hover);}
+.mc-item.selected{border-color:var(--gold);background:var(--mc-selected);}
+.mc-item.correct{border-color:#6BAF6B;background:var(--mc-correct);}
+.mc-item.wrong{border-color:#E07070;background:var(--mc-wrong);}
+.mc-checkbox{
+  width:22px;height:22px;border:2px solid var(--checkbox-border);border-radius:6px;
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  background:var(--checkbox-bg);font-weight:700;color:var(--checkbox-text);
+  transition: all .3s;
+}
+.mc-item.selected .mc-checkbox{background:var(--gold);border-color:var(--gold);color:var(--amethyst);}
+.mc-item.selected .mc-checkbox::after{content:'✓';}
+
+.match-container{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.match-col{display:flex;flex-direction:column;gap:8px;}
+.match-item{
+  padding:12px;background:var(--match-bg);border:2px solid var(--mc-border);
+  border-radius:10px;cursor:pointer;font-size:.92rem;transition:all .15s;min-height:60px;display:flex;align-items:center;
+}
+.match-item:hover{border-color:var(--gold);}
+.match-item.selected{border-color:var(--gold);background:var(--mc-selected);}
+.match-item.matched{border-color:var(--gold);background:var(--mc-selected);}
+.match-item.wrong-match{border-color:#E07070;background:var(--mc-wrong);}
+.match-item .match-num{
+  width:26px;height:26px;border-radius:50%;background:var(--rose);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.85rem;margin-right:10px;flex-shrink:0;
+}
+
+.order-container{display:flex;flex-direction:column;gap:8px;}
+.order-item{
+  padding:14px 16px;background:var(--order-bg);border:2px solid var(--rose);
+  border-radius:10px;cursor:grab;display:flex;align-items:center;gap:10px;
+  font-size:.95rem;transition:all .15s;
+}
+.order-item:active{cursor:grabbing;}
+.order-item .order-num{
+  width:28px;height:28px;border-radius:50%;background:var(--rose);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-weight:700;flex-shrink:0;
+}
+.order-item.correct-order{border-color:#6BAF6B;background:var(--mc-correct);}
+.order-item.wrong-order{border-color:#E07070;background:var(--mc-wrong);}
+.order-controls{display:flex;gap:8px;margin-top:12px;justify-content:center;}
+
+.neg-text{font-size:1.05rem;line-height:1.8;margin-bottom:16px;padding:16px;background:var(--neg-bg);border-radius:12px;border:1px solid var(--card-border);}
+.neg-slot{
+  display:inline-block;min-width:50px;padding:2px 8px;margin:0 4px;
+  border:2px dashed var(--rose);background:var(--input-bg);border-radius:6px;
+  text-align:center;font-weight:600;color:var(--input-text);cursor:pointer;
+}
+.neg-slot.filled-ne{background:var(--rose);color:#fff;border-color:var(--rose);}
+.neg-slot.correct{background:rgba(107,175,107,.3);border-color:#6BAF6B;color:#2D5A2D;}
+[data-theme="dark"] .neg-slot.correct{color:#D4EDDA;}
+.neg-slot.wrong{background:rgba(224,112,112,.3);border-color:#E07070;color:#8B1A1A;}
+[data-theme="dark"] .neg-slot.wrong{color:#FFD6D6;}
+
+.tree-container{padding:16px;background:var(--tree-bg);border-radius:12px;overflow-x:auto;border:1px solid var(--card-border);}
+.tree-node{
+  display:inline-flex;flex-direction:column;align-items:center;
+  padding:10px 14px;background:var(--tree-node-bg);border:2px solid var(--rose);
+  border-radius:10px;margin:6px;transition:all .15s;min-width:120px;text-align:center;font-size:.92rem;color:var(--text-main);
+}
+.tree-node.blank{border-style:dashed;background:var(--tree-node-blank);}
+.tree-node.blank input{
+  background:var(--input-bg);border:1px solid var(--gold);color:var(--input-text);
+  padding:6px 8px;border-radius:6px;width:100%;text-align:center;font-size:.9rem;
+}
+.tree-node.blank input::placeholder{color:var(--input-placeholder);}
+.tree-node.filled{background:rgba(250,185,64,.15);border-color:var(--gold);}
+.tree-node.correct{background:rgba(107,175,107,.2);border-color:#6BAF6B;}
+.tree-node.wrong{background:rgba(224,112,112,.2);border-color:#E07070;}
+.tree-children{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-top:12px;border-top:2px solid var(--rose);margin-top:8px;position:relative;}
+.tree-children::before{content:'';position:absolute;top:-12px;left:50%;width:2px;height:12px;background:var(--rose);}
+.tree-level{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0;}
+
+.feedback{padding:14px;border-radius:12px;margin-top:16px;font-weight:600;animation:slideIn .3s;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+.feedback.ok{background:var(--feedback-ok-bg);border-left:5px solid var(--feedback-ok-border);color:var(--feedback-ok-text);}
+.feedback.bad{background:var(--feedback-bad-bg);border-left:5px solid var(--feedback-bad-border);color:var(--feedback-bad-text);}
+.feedback.info{background:var(--feedback-info-bg);border-left:5px solid var(--feedback-info-border);color:var(--feedback-info-text);}
+
+.flask-container{display:flex;flex-direction:column;align-items:center;padding:20px;background:var(--flask-bg);border-radius:20px;margin:20px 0;border:2px solid var(--flask-border);}
+.flask-svg{width:200px;height:300px;}
+.flask-score{font-size:3rem;font-weight:800;color:var(--gold);margin-top:16px;}
+.flask-label{font-size:1.1rem;color:var(--text-muted);margin-top:8px;}
+
+.nav-buttons{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;}
+.nav-buttons button{flex:1;min-width:120px;}
+
+.rating-table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:12px;}
+.rating-table th,.rating-table td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--table-row-border);}
+.rating-table th{background:var(--table-header);color:var(--table-header-text);font-size:.8rem;text-transform:uppercase;}
+.rating-table tr.me{background:var(--table-me);}
+.rating-table tr.top1 td:first-child{color:var(--gold);font-weight:800;}
+.rating-table tr.top2 td:first-child{color:#C0C0C0;font-weight:800;}
+.rating-table tr.top3 td:first-child{color:#CD7F32;font-weight:800;}
+
+.achievement{display:inline-block;padding:6px 12px;margin:4px;background:var(--achievement-bg);border-radius:20px;font-size:.82rem;font-weight:700;color:var(--achievement-text);}
+
+@media(max-width:640px){
+  .match-container{grid-template-columns:1fr;}
+  h1{font-size:1.4rem;}
+  .flask-svg{width:160px;height:240px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="header">
+  <div class="logo">🗣️</div>
+  <div class="header-text">
+    <div class="title">Формирование фонетических навыков</div>
+    <div class="muted" style="font-size:.85rem;">Теоретический материал · методика преподавания ИЯ</div>
+  </div>
+  <button class="theme-toggle" id="themeToggle" title="Сменить тему">🌙</button>
+</div>
+
+<section id="screen-start">
+  <div class="card">
+    <h1>🗣️ Формирование фонетических навыков на уроке ИЯ</h1>
+    <p class="muted">Интерактивное приложение для изучения теоретического материала. Выберите режим тренировки:</p>
+  </div>
+
+  <div class="card">
+    <label for="studentName">Ваше имя (необязательно)</label>
+    <input type="text" id="studentName" placeholder="Иванова А." autocomplete="name">
+  </div>
+
+  <div class="card">
+    <h3>🎯 Режимы тренировки</h3>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+      <button class="btn-main" data-mode="all-random">📚 Все задания (случайный порядок)</button>
+      <button class="btn-secondary" data-mode="all-count">🎲 Случайные задания (выбрать количество)</button>
+      <button class="btn-sun" data-mode="block1">📘 Блок 1: Основы</button>
+      <button class="btn-green" data-mode="block2">📗 Блок 2: Фонетические навыки и типология звуков</button>
+      <button class="btn-bordeaux" data-mode="block3">📙 Блок 3: Формирование фонетических навыков</button>
+      <button class="btn-amethyst" data-mode="block4">📕 Блок 4: Фонетическая зарядка</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📊 Прогресс и результаты</h3>
+    <div class="row" style="margin-top:10px;">
+      <button class="btn-ghost btn-small" id="btnRating">🏆 Рейтинг</button>
+      <button class="btn-ghost btn-small" id="btnReview">🔍 Работа над ошибками</button>
+      <button class="btn-ghost btn-small" id="btnHowto">❓ Как пользоваться</button>
+    </div>
+  </div>
+
+  <div class="center">
+    <button class="btn-link" id="btnTeacher">🔒 Блок преподавателя</button>
+  </div>
+</section>
+
+<section id="screen-count" class="hidden">
+  <div class="card center">
+    <h2>🎲 Выберите количество заданий</h2>
+    <p class="muted">Задания будут выбраны случайным образом из всех вопросов</p>
+    <div class="row" style="margin-top:20px;">
+      <button class="btn-secondary" data-count="10">10 заданий</button>
+      <button class="btn-secondary" data-count="15">15 заданий</button>
+      <button class="btn-secondary" data-count="20">20 заданий</button>
+      <button class="btn-secondary" data-count="30">Все задания</button>
+    </div>
+    <button class="btn-link" id="btnBackToStart" style="margin-top:20px;width:100%;">← Назад</button>
+  </div>
+</section>
+
+<section id="screen-task" class="hidden">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-info">
+    <span id="progressText">Задание 1 из 24</span>
+    <span id="blockName">Блок 1</span>
+  </div>
+  <div class="task-card" id="taskContainer"></div>
+  <div class="nav-buttons">
+    <button class="btn-ghost" id="btnPrev">← Назад</button>
+    <button class="btn-sun" id="btnSkip">⏭ Пропустить</button>
+    <button class="btn-main" id="btnCheck">✓ Проверить (Enter)</button>
+    <button class="btn-main hidden" id="btnNext">Далее →</button>
+  </div>
+</section>
+
+<section id="screen-result" class="hidden">
+  <div class="card center">
+    <h2>🎉 Тест завершён!</h2>
+    <div class="flask-container">
+      <svg class="flask-svg" id="flaskSvg" viewBox="0 0 200 300">
+        <defs>
+          <clipPath id="flaskClip"><path d="M 70 20 L 130 20 L 130 80 L 170 200 Q 180 240 150 270 L 50 270 Q 20 240 30 200 L 70 80 Z"/></clipPath>
+          <linearGradient id="liquidGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FAB940"/>
+            <stop offset="100%" stop-color="#C2286B"/>
+          </linearGradient>
+        </defs>
+        <path d="M 70 20 L 130 20 L 130 80 L 170 200 Q 180 240 150 270 L 50 270 Q 20 240 30 200 L 70 80 Z" fill="none" stroke="#C2286B" stroke-width="4"/>
+        <rect x="65" y="10" width="70" height="12" rx="4" fill="none" stroke="#C2286B" stroke-width="3"/>
+        <rect id="liquidRect" x="0" y="270" width="200" height="0" fill="url(#liquidGrad)" clip-path="url(#flaskClip)"/>
+        <circle cx="80" cy="240" r="4" fill="#fff" opacity="0.6"/>
+        <circle cx="120" cy="220" r="3" fill="#fff" opacity="0.6"/>
+        <circle cx="100" cy="250" r="5" fill="#fff" opacity="0.6"/>
+      </svg>
+      <div class="flask-score" id="finalScore">0%</div>
+      <div class="flask-label" id="finalLabel">точность</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>📊 Статистика</h3>
+    <div id="statsContainer"></div>
+  </div>
+  <div class="card" id="achievementsCard" style="display:none;">
+    <h3>🏅 Достижения</h3>
+    <div id="achievementsContainer"></div>
+  </div>
+  <div class="card">
+    <h3>📧 Отправить результаты</h3>
+    <p class="small muted">Результаты будут отправлены преподавателю на почту</p>
+    <button class="btn-main" id="btnSend">📧 Отправить результаты</button>
+    <div id="sendStatus" style="margin-top:10px;font-weight:600;"></div>
+  </div>
+  <div class="nav-buttons">
+    <button class="btn-secondary" id="btnReviewFromResult">🔍 Работа над ошибками</button>
+    <button class="btn-sun" id="btnRetry">🔁 Пройти ещё раз</button>
+  </div>
+  <button class="btn-link" id="btnHome" style="width:100%;margin-top:10px;">← На главный экран</button>
+</section>
+
+<section id="screen-review" class="hidden">
+  <div class="card">
+    <h2>🔍 Работа над ошибками</h2>
+    <p class="muted">Разбор заданий, в которых были допущены ошибки</p>
+    <div id="reviewContainer"></div>
+    <div id="reviewEmpty" class="hidden center" style="padding:30px;">
+      <div style="font-size:3rem;">🎉</div>
+      <p>Ошибок нет! Отличная работа!</p>
+    </div>
+  </div>
+  <button class="btn-main" id="btnBackFromReview">← На главный экран</button>
+</section>
+
+<section id="screen-rating" class="hidden">
+  <div class="card">
+    <h2>🏆 Рейтинг</h2>
+    <p class="muted">Лучшие результаты по каждому блоку</p>
+    <div style="overflow-x:auto;">
+      <table class="rating-table" id="ratingTable">
+        <thead><tr><th>#</th><th>Имя</th><th>Блок</th><th>Точность</th><th>Дата</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div id="ratingEmpty" class="hidden center" style="padding:20px;"><p>Рейтинг пока пуст. Пройдите тест!</p></div>
+  </div>
+  <button class="btn-main" id="btnBackFromRating">← На главный экран</button>
+</section>
+
+<section id="screen-login" class="hidden">
+  <div class="card">
+    <h2>🔒 Блок преподавателя</h2>
+    <label for="pw">Пароль</label>
+    <input type="password" id="pw" placeholder="Введите пароль">
+    <div id="loginMsg" style="color:var(--rose);min-height:1.2em;margin:8px 0;"></div>
+    <button class="btn-main" id="btnLogin">Войти</button>
+    <button class="btn-link" id="btnCancelLogin" style="width:100%;margin-top:8px;">Назад</button>
+  </div>
+</section>
+
+<section id="screen-teacher" class="hidden">
+  <div class="card">
+    <h2>👨‍🏫 Результаты учащихся</h2>
+    <div style="overflow-x:auto;">
+      <table class="rating-table" id="teacherTable">
+        <thead><tr><th>Дата</th><th>Имя</th><th>Режим</th><th>Точность</th><th>Правильно</th><th>Всего</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div id="teacherEmpty" class="hidden center" style="padding:20px;"><p>Пока нет результатов</p></div>
+    <div class="row" style="margin-top:12px;">
+      <button class="btn-green btn-small" id="btnCsv">📥 Экспорт CSV</button>
+      <button class="btn-ghost btn-small" id="btnClear">🗑 Очистить</button>
+    </div>
+  </div>
+  <button class="btn-main" id="btnExitTeacher">Выйти</button>
+</section>
+
+<section id="screen-howto" class="hidden">
+  <div class="card">
+    <h2>❓ Как пользоваться приложением</h2>
+    <h3>🎯 Режимы тренировки</h3>
+    <ul>
+      <li><b>Все задания (случайный порядок)</b> — все задания в случайном порядке</li>
+      <li><b>Случайные задания</b> — выберите количество (10, 15, 20 или все)</li>
+      <li><b>4 блока</b> — проходите материал по тематическим разделам</li>
+    </ul>
+    <h3>📝 Типы заданий</h3>
+    <ul>
+      <li><b>Вставить слова</b> — введите пропущенные слова с клавиатуры в поля</li>
+      <li><b>Множественный выбор</b> — отметьте все правильные варианты</li>
+      <li><b>Соотнесение</b> — нажмите на элемент слева, затем на соответствующий справа</li>
+      <li><b>Упорядочивание</b> — используйте кнопки ↑↓ для перемещения блоков</li>
+      <li><b>Вставить "не"</b> — нажмите на пропуск, чтобы вставить/убрать "не"</li>
+      <li><b>Дополнить схему</b> — введите пропущенные элементы с клавиатуры</li>
+    </ul>
+    <h3>⌨️ Горячие клавиши</h3>
+    <ul>
+      <li><b>Enter</b> — нажать кнопку «Проверить» (если фокус не в поле ввода)</li>
+      <li><b>← / →</b> — навигация между заданиями (когда ответ уже дан)</li>
+    </ul>
+    <button class="btn-main" id="btnBackFromHowto">← Назад</button>
+  </div>
+</section>
+
+</div>
+
+<script>
+"use strict";
+
+const TEACHER_EMAIL = "daxasolovei@gmail.com";
+const TEACHER_PASSWORD = "Gren@d1n";
+const WEB3FORMS_KEY = "0c93f716-9e39-4cc8-9073-e33b94e9a10f";
+const STORAGE_RESULTS = "phonetics_results_v4";
+const STORAGE_MISTAKES = "phonetics_mistakes_v4";
+const STORAGE_BEST = "phonetics_best_v4";
+const STORAGE_THEME = "phonetics_theme";
+
+const BLOCKS = {
+  block1: { name: "Блок 1: Основы", color: "#9D96FF" },
+  block2: { name: "Блок 2: Фонетические навыки и типология звуков", color: "#BEDA62" },
+  block3: { name: "Блок 3: Формирование фонетических навыков", color: "#FAC75A" },
+  block4: { name: "Блок 4: Фонетическая зарядка", color: "#C936AE" }
+};
+
+const QUESTIONS = {
+  block1: [
+    {
+      id: 'b1_fill1', type: 'fill-blanks', block: 'block1',
+      title: 'Фонетика как аспект обучения',
+      text: 'Фонетика как аспект обучения – {0} языка; {1} всех звуковых средств, которые составляют его {2} сторону (звуки, звукосочетания, ударение, ритм, мелодика, интонация, паузы).',
+      blanks: ['звуковой строй', 'совокупность', 'материальную'],
+      explanation: 'Фонетика как аспект обучения – звуковой строй языка; совокупность всех звуковых средств, которые составляют его материальную сторону.'
+    },
+    {
+      id: 'b1_fill2', type: 'fill-blanks', block: 'block1',
+      title: 'Цель обучения фонетике',
+      text: 'Цель обучения фонетике – {0} фонетических {1}.',
+      blanks: ['формирование', 'навыков'],
+      explanation: 'Цель обучения фонетике – формирование фонетических навыков.'
+    },
+    {
+      id: 'b1_fill3', type: 'fill-blanks', block: 'block1',
+      title: 'Фонетические навыки',
+      text: 'Фонетические навыки – {0} слуховые и речемоторные {1}, обеспечивающие как {2}, так и реализацию единиц фонетического уровня данного языка в соответствии с его нормой.',
+      blanks: ['автоматизированные', 'операции', 'восприятие'],
+      explanation: 'Фонетические навыки – автоматизированные слуховые и речемоторные операции, обеспечивающие как восприятие, так и реализацию единиц фонетического уровня.'
+    },
+    {
+      id: 'b1_mc1', type: 'multiple-choice', block: 'block1',
+      title: 'Важность формирования фонетических навыков',
+      hint: 'Чем обусловливается важность обучения фонетике?',
+      options: [
+        { text: 'Нарушение фонетических норм языка препятствует взаимопониманию', correct: true },
+        { text: 'Уровень владения фонетикой определяет качество речевых навыков', correct: true },
+        { text: 'Несформированные фонетические навыки замедляют развитие беглости чтения', correct: true },
+        { text: 'Фонетические навыки важны только для устной речи', correct: false },
+        { text: 'Фонетические навыки входят во все виды речевой деятельности', correct: true },
+        { text: 'Фонетика не влияет на понимание текста', correct: false }
+      ],
+      explanation: 'Важность: нарушение фонетических норм препятствует взаимопониманию; уровень владения фонетикой определяет качество речевых навыков; несформированные навыки замедляют беглость чтения; фонетические навыки входят во все ВРД.'
+    },
+    {
+      id: 'b1_mc2', type: 'multiple-choice', block: 'block1',
+      title: 'Особенности формирования фонетических навыков',
+      hint: 'Укажите особенности фонетических навыков',
+      options: [
+        { text: 'Смыслоразличительная функция', correct: true },
+        { text: 'Деавтоматизация (самые хрупкие навыки)', correct: true },
+        { text: 'Комплексность (речевые навыки и речевые умения)', correct: true },
+        { text: 'Фонетические навыки формируются мгновенно', correct: false },
+        { text: 'Фонетические навыки не связаны с речевыми умениями', correct: false }
+      ],
+      explanation: 'Особенности: смыслоразличительная функция, деавтоматизация (хрупкость), комплексность (речевые навыки и речевые умения).'
+    },
+    {
+      id: 'b1_tree1', type: 'tree-schema', block: 'block1',
+      title: 'Речевой слух',
+      hint: 'Заполните пропуски в схеме с клавиатуры',
+      tree: {
+        root: { label: 'речевой слух', blank: false },
+        level1: [
+          { label: 'фонематический слух', blank: false },
+          { label: 'фонетический слух', blank: true, correct: 'фонетический слух' }
+        ],
+        level2: [
+          { parent: 0, label: 'распознавание смысло-различительных фонем', blank: false },
+          { parent: 0, label: 'восприятие', blank: true, correct: 'восприятие' },
+          { parent: 0, label: 'воспроизведение', blank: true, correct: 'воспроизведение' },
+          { parent: 1, label: 'восприятие', blank: true, correct: 'восприятие' },
+          { parent: 1, label: 'воспроизведение', blank: false }
+        ]
+      },
+      explanation: 'Речевой слух делится на фонематический (распознавание фонем, восприятие, воспроизведение) и фонетический (восприятие и воспроизведение).'
+    },
+    {
+      id: 'b1_tree2', type: 'tree-schema', block: 'block1',
+      title: 'Фонетические навыки',
+      hint: 'Заполните пропуски в схеме с клавиатуры',
+      tree: {
+        root: { label: 'фонетические навыки', blank: false },
+        level1: [
+          { label: 'слухо-произносительные', blank: false },
+          { label: 'ритмико-интонационные', blank: true, correct: 'ритмико-интонационные' }
+        ],
+        level2: [
+          { parent: 0, label: 'аудитивные', blank: true, correct: 'аудитивные' },
+          { parent: 0, label: 'произносительные', blank: false },
+          { parent: 1, label: 'интонационное оформление речи', blank: false }
+        ]
+      },
+      explanation: 'Фонетические навыки делятся на слухо-произносительные (аудитивные и произносительные) и ритмико-интонационные.'
+    }
+  ],
+
+  block2: [
+    {
+      id: 'b2_fill1', type: 'fill-blanks', block: 'block2',
+      title: 'Речевые слухо-произносительные навыки',
+      text: 'Речевые слухо-произносительные навыки – навыки {0} правильного произношения всех изученных {1} в потоке речи, {2} всех звуков при аудировании речи других.',
+      blanks: ['фонемно', 'звуков', 'понимание'],
+      explanation: 'Речевые слухо-произносительные навыки – навыки фонемно правильного произношения всех изученных звуков в потоке речи, понимание всех звуков при аудировании.'
+    },
+    {
+      id: 'b2_fill2', type: 'fill-blanks', block: 'block2',
+      title: 'Ритмико-интонационные навыки',
+      text: 'Ритмико-интонационные навыки – навыки {0} и {1} правильного оформления речи и {2} речи других.',
+      blanks: ['интонационно', 'ритмически', 'понимание'],
+      explanation: 'Ритмико-интонационные навыки – навыки интонационно и ритмически правильного оформления речи и понимание речи других.'
+    },
+    {
+      id: 'b2_fill3', type: 'fill-blanks', block: 'block2',
+      title: 'Аудитивные навыки',
+      text: 'Аудитивные навыки – навыки по {0} и {1} отдельных фонем, слов, смысловых синтагм и т. д. Аудитивные навыки = {2}.',
+      blanks: ['узнаванию', 'различению', 'восприятие'],
+      explanation: 'Аудитивные навыки – навыки по узнаванию и различению отдельных фонем, слов, смысловых синтагм. Аудитивные навыки = восприятие.'
+    },
+    {
+      id: 'b2_fill4', type: 'fill-blanks', block: 'block2',
+      title: 'Произносительные навыки',
+      text: 'Произносительные навыки – навыки правильно {0} звуки и {1} их в словах и т. д.',
+      blanks: ['артикулировать', 'соединять'],
+      explanation: 'Произносительные навыки – навыки правильно артикулировать звуки и соединять их в словах.'
+    },
+    {
+      id: 'b2_mc1', type: 'multiple-choice', block: 'block2',
+      title: 'Методическая типология звуков',
+      hint: 'Выберите ВСЕ категории звуков по методической типологии',
+      options: [
+        { text: 'Фонемы, близкие к фонемам родного языка', correct: true },
+        { text: 'Фонемы, частично совпадающие с родным языком', correct: true },
+        { text: 'Фонемы, отсутствующие в родном языке', correct: true },
+        { text: 'Фонемы, полностью идентичные родному языку', correct: false },
+        { text: 'Фонемы, не имеющие артикуляции', correct: false }
+      ],
+      explanation: 'Методическая типология звуков: фонемы близкие к РЯ, частично совпадающие с РЯ, отсутствующие в РЯ.'
+    },
+    {
+      id: 'b2_mc2', type: 'multiple-choice', block: 'block2',
+      title: 'Обучение в соответствии с принципом аппроксимации',
+      hint: 'Принцип аппроксимации заключается в:',
+      options: [
+        { text: 'Ограничение фонетического материала', correct: true },
+        { text: 'Приблизительная артикуляция', correct: true },
+        { text: 'Точное воспроизведение всех звуков с первого раза', correct: false },
+        { text: 'Снижение качества произнесения отдельных звуков при общей тенденции к стремлению сформировать правильное предложение', correct: true },
+        { text: 'Игнорирование фонетических ошибок', correct: false }
+      ],
+      explanation: 'Принцип аппроксимации: ограничение фонетического материала и приблизительная артикуляция – снижение качества произнесения отдельных звуков при общей тенденции к стремлению сформировать правильное предложение.'
+    },
+    {
+      id: 'b2_match1', type: 'matching', block: 'block2',
+      title: 'Соотнесите навыки и их определения',
+      hint: 'Нажмите на элемент слева, затем на соответствующий элемент справа',
+      pairs: [
+        { left: 'Речевые слухо-произносительные навыки', right: 'навыки фонемно правильного произношения всех изученных звуков в потоке речи, понимание всех звуков при аудировании' },
+        { left: 'Ритмико-интонационные навыки', right: 'навыки интонационно и ритмически правильного оформления речи и понимание речи других', altRight: ['навыки интонационно и ритмически правильного оформления речи и понимание речи других'] },
+        { left: 'Аудитивные навыки', right: 'навыки по узнаванию и различению отдельных фонем, слов, смысловых синтагм и т. д. Аудитивные навыки = восприятие', altRight: ['навыки по различению и узнаванию отдельных фонем, слов, смысловых синтагм и т. д. Аудитивные навыки = восприятие'] },
+        { left: 'Произносительные навыки', right: 'навыки правильно артикулировать звуки и соединять их в словах' }
+      ],
+      explanation: 'Речевые слухо-произносительные – произношение + понимание; Ритмико-интонационные – интонация + ритм + понимание; Аудитивные – узнавание + различение = восприятие; Произносительные – артикуляция + соединение.'
+    },
+    {
+      id: 'b2_tree1', type: 'tree-schema', block: 'block2',
+      title: 'Трудности в обучении фонетике',
+      hint: 'Заполните пропуски в схеме с клавиатуры',
+      tree: {
+        root: { label: 'трудности', blank: false },
+        level1: [
+          { label: '1 группа', blank: true, correct: '1 группа' },
+          { label: '2 группа', blank: false },
+          { label: '3 группа', blank: false }
+        ],
+        level2: [
+          { parent: 0, label: 'артикуляционные', blank: false },
+          { parent: 1, label: 'позиционные', blank: true, correct: 'позиционные' },
+          { parent: 2, label: 'акустические', blank: false }
+        ]
+      },
+      explanation: 'Трудности: 1 группа – артикуляционные (различия в системах, интерференция), 2 группа – позиционные (при произнесении звука в определённых позициях), 3 группа – акустические (при дифференциации звуков, речевой слух).'
+    }
+  ],
+
+  block3: [
+    {
+      id: 'b3_mc1', type: 'multiple-choice', block: 'block3',
+      title: 'Подходы к объяснению фонетики',
+      hint: 'Выберите ВСЕ подходы к объяснению фонетики',
+      options: [
+        { text: 'Имитативный', correct: true },
+        { text: 'Аналитико-имитативный', correct: true },
+        { text: 'Грамматико-переводной', correct: false },
+        { text: 'Коммуникативный', correct: false },
+        { text: 'Аудиолингвальный', correct: false }
+      ],
+      explanation: 'Существует два подхода к объяснению фонетики: имитативный и аналитико-имитативный.'
+    },
+    {
+      id: 'b3_order1', type: 'ordering', block: 'block3',
+      title: 'Этапы формирования фонетических навыков',
+      hint: 'Расположите этапы в правильном порядке',
+      items: ['варьирующе-ситуативный', 'ориентировочно-подготовительный', 'стереотипизирующе-ситуативный'],
+      correctOrder: [1, 2, 0],
+      explanation: 'Этапы формирования: 1) ориентировочно-подготовительный, 2) стереотипизирующе-ситуативный, 3) варьирующе-ситуативный.'
+    },
+    {
+      id: 'b3_order2', type: 'ordering', block: 'block3',
+      title: 'Ориентировочно-подготовительный этап',
+      hint: 'Расположите действия в правильном порядке (аналитико-имитативный подход)',
+      items: ['воспроизведение нового звука учащимися', 'демонстрация звука', 'упражнения в дифференциации', 'объяснение способа его произнесения'],
+      correctOrder: [1, 3, 2, 0],
+      explanation: 'Порядок: а) демонстрация звука, б) объяснение способа его произнесения, в) упражнения в дифференциации, г) воспроизведение нового звука учащимися.'
+    },
+    {
+      id: 'b3_order3', type: 'ordering', block: 'block3',
+      title: 'Алгоритм работы со стихотворением',
+      hint: 'Расположите шаги в правильном порядке',
+      items: ['чтение всего стихотворения', 'информация об авторе', 'чтение вслух (по синтагмам, построчно)', 'контроль понимания', 'предъявление стихотворения', 'снятие лингвистических трудностей'],
+      correctOrder: [1, 5, 4, 3, 2, 0],
+      explanation: 'Алгоритм: 1) информация об авторе, 2) снятие лингвистических трудностей, 3) предъявление стихотворения, 4) контроль понимания, 5) чтение вслух, 6) чтение всего стихотворения.'
+    }
+  ],
+
+  block4: [
+    {
+      id: 'b4_fill1', type: 'fill-blanks', block: 'block4',
+      title: 'Фонетическая зарядка',
+      text: 'Фонетическая зарядка – {0} этап урока, {1} в начальной школе и предназначенный для {2} и совершенствования слухо-произносительных навыков учащихся.',
+      blanks: ['начальный', 'обязательный', 'формирования'],
+      explanation: 'Фонетическая зарядка – начальный этап урока, обязательный в начальной школе и предназначенный для формирования и совершенствования слухо-произносительных навыков.'
+    },
+    {
+      id: 'b4_mc1', type: 'multiple-choice', block: 'block4',
+      title: 'Требования к фонетической зарядке',
+      hint: 'Выберите ВСЕ правильные требования к фонетической зарядке',
+      options: [
+        { text: 'Целенаправленность (конкретное фонетическое явление)', correct: true },
+        { text: 'Связь цели зарядки с языковым материалом урока', correct: true },
+        { text: 'Ограниченный объём материала (7-10 слов, 4-6 фраз)', correct: true },
+        { text: 'Высокий темп работы в условиях ограниченного времени (3-5 мин)', correct: true },
+        { text: 'Неограниченный объём материала', correct: false },
+        { text: 'Медленный темп работы', correct: false },
+        { text: 'Разнообразие приёмов работы, их чёткая последовательность и чередование', correct: true }
+      ],
+      explanation: 'Требования: целенаправленность, связь с материалом урока, ограниченный объём (7-10 слов, 4-6 фраз), высокий темп (3-5 мин), разнообразие приёмов, отбор интересного материала.'
+    },
+    {
+      id: 'b4_mc2', type: 'multiple-choice', block: 'block4',
+      title: 'Требования к произношению',
+      hint: 'Выберите ВСЕ правильные требования к произношению',
+      options: [
+        { text: 'Фонематичность', correct: true },
+        { text: 'Беглость', correct: true },
+        { text: 'Грамматичность', correct: false },
+        { text: 'Лексическое богатство', correct: false },
+        { text: 'Правильность фонетического оформления речи', correct: true },
+        { text: 'Нормальный темп', correct: true },
+        { text: 'Степень автоматизации', correct: true }
+      ],
+      explanation: 'Требования к произношению: фонематичность (правильность фонетического оформления речи) и беглость (степень автоматизации, нормальный темп).'
+    },
+    {
+      id: 'b4_neg1', type: 'negation', block: 'block4',
+      title: 'Фонетические (артикуляционные) ошибки',
+      hint: 'Нажмите на пропуски, чтобы вставить "не" там, где это необходимо',
+      text: 'Фонетические (артикуляционные) ошибки – {0} допустимы: фонетическая интерференция, {1} нарушают коммуникацию, имеют {2} случайный характер.',
+      blanks: [false, true, false],
+      explanation: 'Фонетические ошибки допустимы, НЕ нарушают коммуникацию, имеют случайный характер.'
+    },
+    {
+      id: 'b4_neg2', type: 'negation', block: 'block4',
+      title: 'Фонологические (фонематические) ошибки',
+      hint: 'Нажмите на пропуски, чтобы вставить "не" там, где это необходимо',
+      text: 'Фонологические (фонематические) ошибки – {0} допустимы: фонетическая интерференция, {1} нарушают коммуникацию, {2} случайный характер.',
+      blanks: [true, false, true],
+      explanation: 'Фонологические ошибки НЕ допустимы, нарушают коммуникацию, имеют НЕслучайный характер.'
+    }
+  ]
+};
+
+let state = {
+  mode: null, questions: [], currentIndex: 0,
+  answers: {}, mistakes: [], startTime: null, studentName: ''
+};
+
+function $(sel){ return document.querySelector(sel); }
+function $$(sel){ return document.querySelectorAll(sel); }
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function normalize(s){ return String(s||'').toLowerCase().trim().replace(/\s+/g,' '); }
+
+function loadResults(){ try{ return JSON.parse(localStorage.getItem(STORAGE_RESULTS)||'[]'); }catch(e){ return []; } }
+function saveResults(list){ try{ localStorage.setItem(STORAGE_RESULTS, JSON.stringify(list)); }catch(e){} }
+function loadMistakes(){ try{ return JSON.parse(localStorage.getItem(STORAGE_MISTAKES)||'[]'); }catch(e){ return []; } }
+function saveMistakes(list){ try{ localStorage.setItem(STORAGE_MISTAKES, JSON.stringify(list)); }catch(e){} }
+function loadBest(){ try{ return JSON.parse(localStorage.getItem(STORAGE_BEST)||'{}'); }catch(e){ return {}; } }
+function saveBest(best){ try{ localStorage.setItem(STORAGE_BEST, JSON.stringify(best)); }catch(e){} }
+function loadTheme(){ try{ return localStorage.getItem(STORAGE_THEME) || 'light'; }catch(e){ return 'light'; } }
+function saveTheme(t){ try{ localStorage.setItem(STORAGE_THEME, t); }catch(e){} }
+
+function showScreen(id){
+  ['screen-start','screen-count','screen-task','screen-result','screen-review','screen-rating','screen-login','screen-teacher','screen-howto'].forEach(s => {
+    const el = document.getElementById(s);
+    if(el) el.classList.add('hidden');
+  });
+  const target = document.getElementById(id);
+  if(target) target.classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function prepareQuestions(mode, count){
+  let questions = [];
+  if(mode === 'all-random'){
+    Object.values(QUESTIONS).forEach(block => { questions = questions.concat(block); });
+    questions = shuffle(questions);
+  } else if(mode === 'all-count'){
+    Object.values(QUESTIONS).forEach(block => { questions = questions.concat(block); });
+    questions = shuffle(questions).slice(0, count);
+  } else if(mode.startsWith('block')){
+    questions = shuffle(QUESTIONS[mode] || []);
+  }
+  return questions;
+}
+
+function renderTask(){
+  const q = state.questions[state.currentIndex];
+  if(!q) return;
+  const container = $('#taskContainer');
+  container.innerHTML = '';
+
+  const title = document.createElement('div');
+  title.className = 'task-title';
+  title.textContent = `${BLOCKS[q.block].name} · Задание ${state.currentIndex + 1}`;
+  container.appendChild(title);
+
+  if(q.hint){
+    const hint = document.createElement('div');
+    hint.className = 'task-hint';
+    hint.textContent = q.hint;
+    container.appendChild(hint);
+  }
+
+  switch(q.type){
+    case 'fill-blanks': renderFillBlanks(container, q); break;
+    case 'multiple-choice': renderMultipleChoice(container, q); break;
+    case 'matching': renderMatching(container, q); break;
+    case 'ordering': renderOrdering(container, q); break;
+    case 'negation': renderNegation(container, q); break;
+    case 'tree-schema': renderTreeSchema(container, q); break;
+  }
+
+  updateProgress();
+  updateNavButtons();
+}
+
+function updateProgress(){
+  const total = state.questions.length;
+  const current = state.currentIndex + 1;
+  $('#progressFill').style.width = (current/total*100) + '%';
+  $('#progressText').textContent = `Задание ${current} из ${total}`;
+  $('#blockName').textContent = BLOCKS[state.questions[state.currentIndex].block].name;
+}
+
+function updateNavButtons(){
+  const q = state.questions[state.currentIndex];
+  const isAnswered = state.answers[q.id] !== undefined;
+  const isLast = state.currentIndex === state.questions.length - 1;
+
+  $('#btnPrev').style.display = state.currentIndex > 0 ? 'block' : 'none';
+  $('#btnCheck').classList.toggle('hidden', isAnswered);
+  $('#btnNext').classList.toggle('hidden', !isAnswered);
+  $('#btnNext').textContent = isLast ? '✓ Завершить' : 'Далее →';
+  $('#btnSkip').classList.toggle('hidden', isAnswered);
+}
+
+/* ===== Задание 1: вставить слова (с клавиатуры) ===== */
+function renderFillBlanks(container, q){
+  const textDiv = document.createElement('div');
+  textDiv.className = 'fill-text';
+
+  let html = q.text.replace(/\{(\d+)\}/g, (match, idx) => {
+    return `<input type="text" class="fill-blank-input" data-blank="${idx}" placeholder="..." autocomplete="off">`;
+  });
+  textDiv.innerHTML = html;
+  container.appendChild(textDiv);
+
+  const checkBtn = document.createElement('button');
+  checkBtn.className = 'btn-main';
+  checkBtn.style.marginTop = '16px';
+  checkBtn.textContent = '✓ Проверить';
+  checkBtn.addEventListener('click', () => checkFillBlanks(q));
+  container.appendChild(checkBtn);
+}
+
+function checkFillBlanks(q){
+  const inputs = $$('.fill-blank-input');
+  const userAnswers = Array.from(inputs).map(inp => normalize(inp.value));
+  const isCorrect = userAnswers.every((ans, i) => ans === normalize(q.blanks[i]));
+  state.answers[q.id] = { user: userAnswers, correct: isCorrect };
+
+  inputs.forEach((inp, i) => {
+    inp.disabled = true;
+    if(userAnswers[i] === normalize(q.blanks[i])){
+      inp.classList.add('correct');
+    } else {
+      inp.classList.add('wrong');
+    }
+  });
+
+  if(!isCorrect){
+    state.mistakes.push({ questionId: q.id, type: q.type, title: q.title, userAnswer: userAnswers.join(', '), correctAnswer: q.blanks.join(', '), explanation: q.explanation });
+  }
+
+  showFeedback(isCorrect ? 'ok' : 'bad', isCorrect ? '✓ Правильно!' : `✗ Неправильно. Правильный ответ: "${q.blanks.join(', ')}". ${q.explanation}`);
+  updateNavButtons();
+}
+
+/* ===== Задание 2: множественный выбор ===== */
+function renderMultipleChoice(container, q){
+  const list = document.createElement('div');
+  list.className = 'mc-list';
+  const shuffledOptions = shuffle(q.options.map((o,i) => ({...o, origIdx:i})));
+
+  shuffledOptions.forEach(opt => {
+    const item = document.createElement('div');
+    item.className = 'mc-item';
+    item.dataset.idx = opt.origIdx;
+    const checkbox = document.createElement('div');
+    checkbox.className = 'mc-checkbox';
+    const text = document.createElement('div');
+    text.textContent = opt.text;
+    item.appendChild(checkbox);
+    item.appendChild(text);
+    item.addEventListener('click', () => {
+      if(state.answers[q.id]) return;
+      item.classList.toggle('selected');
+    });
+    list.appendChild(item);
+  });
+  container.appendChild(list);
+
+  const checkBtn = document.createElement('button');
+  checkBtn.className = 'btn-main';
+  checkBtn.style.marginTop = '16px';
+  checkBtn.textContent = '✓ Проверить';
+  checkBtn.addEventListener('click', () => checkMultipleChoice(q));
+  container.appendChild(checkBtn);
+}
+
+function checkMultipleChoice(q){
+  const selected = Array.from($$('.mc-item.selected')).map(el => parseInt(el.dataset.idx));
+  const correct = q.options.map((o,i) => o.correct ? i : -1).filter(i => i !== -1);
+  const isCorrect = selected.length === correct.length && selected.every(s => correct.includes(s));
+  state.answers[q.id] = { user: selected, correct: isCorrect };
+
+  if(!isCorrect){
+    const correctTexts = correct.map(i => q.options[i].text).join('; ');
+    state.mistakes.push({ questionId: q.id, type: q.type, title: q.title, userAnswer: selected.map(i => q.options[i].text).join('; '), correctAnswer: correctTexts, explanation: q.explanation });
+  }
+
+  showFeedback(isCorrect ? 'ok' : 'bad', isCorrect ? '✓ Правильно!' : `✗ Неправильно. Правильные ответы: ${correct.map(i => q.options[i].text).join('; ')}. ${q.explanation}`);
+  updateNavButtons();
+}
+
+/* ===== Задание 3: соотнесение ===== */
+function renderMatching(container, q){
+  const matchContainer = document.createElement('div');
+  matchContainer.className = 'match-container';
+  const leftCol = document.createElement('div');
+  leftCol.className = 'match-col';
+  const rightCol = document.createElement('div');
+  rightCol.className = 'match-col';
+
+  const shuffledLeft = shuffle(q.pairs.map((p,i) => ({...p, origIdx:i})));
+  const shuffledRight = shuffle(q.pairs.map((p,i) => ({...p, origIdx:i})));
+
+  shuffledLeft.forEach((pair, i) => {
+    const item = document.createElement('div');
+    item.className = 'match-item';
+    item.dataset.side = 'left';
+    item.dataset.idx = pair.origIdx;
+    item.innerHTML = `<div class="match-num">${i+1}</div><div>${pair.left}</div>`;
+    item.addEventListener('click', () => handleMatchClick(q, item));
+    leftCol.appendChild(item);
+  });
+
+  shuffledRight.forEach((pair, i) => {
+    const item = document.createElement('div');
+    item.className = 'match-item';
+    item.dataset.side = 'right';
+    item.dataset.idx = pair.origIdx;
+    item.innerHTML = `<div>${pair.right}</div>`;
+    item.addEventListener('click', () => handleMatchClick(q, item));
+    rightCol.appendChild(item);
+  });
+
+  matchContainer.appendChild(leftCol);
+  matchContainer.appendChild(rightCol);
+  container.appendChild(matchContainer);
+
+  state._matchSelected = null;
+  state._matchPairs = {};
+
+  const checkBtn = document.createElement('button');
+  checkBtn.className = 'btn-main';
+  checkBtn.style.marginTop = '16px';
+  checkBtn.textContent = '✓ Проверить';
+  checkBtn.addEventListener('click', () => checkMatching(q));
+  container.appendChild(checkBtn);
+}
+
+function handleMatchClick(q, item){
+  if(state.answers[q.id]) return;
+  const side = item.dataset.side;
+  const idx = item.dataset.idx;
+
+  if(!state._matchSelected){
+    state._matchSelected = item;
+    item.classList.add('selected');
+  } else {
+    if(state._matchSelected.dataset.side === side){
+      state._matchSelected.classList.remove('selected');
+      state._matchSelected = item;
+      item.classList.add('selected');
+    } else {
+      const leftItem = side === 'left' ? item : state._matchSelected;
+      const rightItem = side === 'right' ? item : state._matchSelected;
+      state._matchPairs[leftItem.dataset.idx] = rightItem.dataset.idx;
+      leftItem.classList.remove('selected');
+      leftItem.classList.add('matched');
+      rightItem.classList.remove('selected');
+      rightItem.classList.add('matched');
+      state._matchSelected = null;
+
+      if(Object.keys(state._matchPairs).length === q.pairs.length){
+        checkMatching(q);
+      }
+    }
+  }
+}
+
+function checkMatching(q){
+  let correctCount = 0;
+  const userPairs = state._matchPairs;
+
+  Object.keys(userPairs).forEach(leftIdx => {
+    const rightIdx = userPairs[leftIdx];
+    const pair = q.pairs[parseInt(leftIdx)];
+    const rightText = pair.right;
+    const altRights = pair.altRight || [];
+    const selectedRightText = q.pairs[parseInt(rightIdx)].right;
+
+    const isCorrect = normalize(selectedRightText) === normalize(rightText) ||
+                      altRights.some(alt => normalize(selectedRightText) === normalize(alt));
+
+    if(isCorrect) correctCount++;
+
+    const leftItem = document.querySelector(`.match-item[data-side="left"][data-idx="${leftIdx}"]`);
+    const rightItem = document.querySelector(`.match-item[data-side="right"][data-idx="${rightIdx}"]`);
+
+    if(isCorrect){
+      leftItem.classList.add('correct');
+      rightItem.classList.add('correct');
+    } else {
+      leftItem.classList.add('wrong-match');
+      rightItem.classList.add('wrong-match');
+    }
+  });
+
+  const isCorrect = correctCount === q.pairs.length;
+  state.answers[q.id] = { user: userPairs, correct: isCorrect };
+
+  if(!isCorrect){
+    const userText = Object.keys(userPairs).map(k => `${q.pairs[k].left} → ${q.pairs[userPairs[k]].right}`).join('; ');
+    const correctText = q.pairs.map(p => `${p.left} → ${p.right}`).join('; ');
+    state.mistakes.push({ questionId: q.id, type: q.type, title: q.title, userAnswer: userText, correctAnswer: correctText, explanation: q.explanation });
+  }
+
+  showFeedback(isCorrect ? 'ok' : 'bad', isCorrect ? '✓ Все пары верны!' : `✗ Верно ${correctCount} из ${q.pairs.length}. Правильные пары: ${q.pairs.map(p => `${p.left} → ${p.right}`).join('; ')}. ${q.explanation}`);
+  updateNavButtons();
+}
+
+/* ===== Задание 4: упорядочивание ===== */
+function renderOrdering(container, q){
+  const orderContainer = document.createElement('div');
+  orderContainer.className = 'order-container';
+  const shuffledItems = shuffle(q.items.map((item,i) => ({text:item, origIdx:i})));
+
+  shuffledItems.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'order-item';
+    div.dataset.idx = item.origIdx;
+    div.innerHTML = `<div class="order-num">${i+1}</div><div>${item.text}</div>`;
+    orderContainer.appendChild(div);
+  });
+  container.appendChild(orderContainer);
+
+  const controls = document.createElement('div');
+  controls.className = 'order-controls';
+  controls.innerHTML = `
+    <button class="btn-ghost btn-small" id="moveUp">↑ Вверх</button>
+    <button class="btn-ghost btn-small" id="moveDown">↓ Вниз</button>
+  `;
+  container.appendChild(controls);
+
+  let selectedOrderItem = null;
+  orderContainer.querySelectorAll('.order-item').forEach(item => {
+    item.addEventListener('click', () => {
+      if(state.answers[q.id]) return;
+      if(selectedOrderItem) selectedOrderItem.style.border = '';
+      selectedOrderItem = item;
+      item.style.border = '3px solid var(--gold)';
+    });
+  });
+
+  $('#moveUp').addEventListener('click', () => {
+    if(!selectedOrderItem || state.answers[q.id]) return;
+    const prev = selectedOrderItem.previousElementSibling;
+    if(prev){ orderContainer.insertBefore(selectedOrderItem, prev); updateOrderNumbers(); }
+  });
+  $('#moveDown').addEventListener('click', () => {
+    if(!selectedOrderItem || state.answers[q.id]) return;
+    const next = selectedOrderItem.nextElementSibling;
+    if(next){ orderContainer.insertBefore(next, selectedOrderItem); updateOrderNumbers(); }
+  });
+
+  function updateOrderNumbers(){
+    orderContainer.querySelectorAll('.order-item').forEach((item,i) => {
+      item.querySelector('.order-num').textContent = i+1;
+    });
+  }
+
+  const checkBtn = document.createElement('button');
+  checkBtn.className = 'btn-main';
+  checkBtn.style.marginTop = '16px';
+  checkBtn.textContent = '✓ Проверить';
+  checkBtn.addEventListener('click', () => checkOrdering(q, orderContainer));
+  container.appendChild(checkBtn);
+}
+
+function checkOrdering(q, orderContainer){
+  const userOrder = Array.from(orderContainer.querySelectorAll('.order-item')).map(el => parseInt(el.dataset.idx));
+  const isCorrect = userOrder.every((idx,i) => idx === q.correctOrder[i]);
+  state.answers[q.id] = { user: userOrder, correct: isCorrect };
+
+  if(!isCorrect){
+    const userText = userOrder.map(i => q.items[i]).join(' → ');
+    const correctText = q.correctOrder.map(i => q.items[i]).join(' → ');
+    state.mistakes.push({ questionId: q.id, type: q.type, title: q.title, userAnswer: userText, correctAnswer: correctText, explanation: q.explanation });
+  }
+
+  showFeedback(isCorrect ? 'ok' : 'bad', isCorrect ? '✓ Правильный порядок!' : `✗ Неправильный порядок. Правильный порядок: ${q.correctOrder.map(i => q.items[i]).join(' → ')}. ${q.explanation}`);
+  updateNavButtons();
+}
+
+/* ===== Задание 5: "не" ===== */
+function renderNegation(container, q){
+  const textDiv = document.createElement('div');
+  textDiv.className = 'neg-text';
+  let html = q.text.replace(/\{(\d+)\}/g, (match, idx) => {
+    return `<span class="neg-slot" data-blank="${idx}" id="neg-blank-${idx}">___</span>`;
+  });
+  textDiv.innerHTML = html;
+  container.appendChild(textDiv);
+
+  textDiv.querySelectorAll('.neg-slot').forEach(slot => {
+    slot.addEventListener('click', () => {
+      if(state.answers[q.id]) return;
+      if(slot.classList.contains('filled-ne')){
+        slot.classList.remove('filled-ne');
+        slot.textContent = '___';
+        delete slot.dataset.value;
+      } else {
+        slot.classList.add('filled-ne');
+        slot.textContent = 'не';
+        slot.dataset.value = 'не';
+      }
+    });
+  });
+
+  const checkBtn = document.createElement('button');
+  checkBtn.className = 'btn-main';
+  checkBtn.style.marginTop = '16px';
+  checkBtn.textContent = '✓ Проверить';
+  checkBtn.addEventListener('click', () => checkNegation(q));
+  container.appendChild(checkBtn);
+}
+
+function checkNegation(q){
+  const userAnswers = q.blanks.map((_,i) => {
+    const slot = document.getElementById(`neg-blank-${i}`);
+    return slot.dataset.value === 'не';
+  });
+  const isCorrect = userAnswers.every((val,i) => val === q.blanks[i]);
+  state.answers[q.id] = { user: userAnswers, correct: isCorrect };
+
+  if(!isCorrect){
+    state.mistakes.push({ questionId: q.id, type: q.type, title: q.title, userAnswer: userAnswers.map(v => v ? 'не' : '—').join(', '), correctAnswer: q.blanks.map(v => v ? 'не' : '—').join(', '), explanation: q.explanation });
+  }
+
+  showFeedback(isCorrect ? 'ok' : 'bad', isCorrect ? '✓ Правильно!' : `✗ Неправильно. ${q.explanation}`);
+  updateNavButtons();
+}
+
+/* ===== Задание 6: схемы (с клавиатуры) ===== */
+function renderTreeSchema(container, q){
+  const treeContainer = document.createElement('div');
+  treeContainer.className = 'tree-container';
+  const tree = q.tree;
+
+  const rootDiv = document.createElement('div');
+  rootDiv.className = 'tree-node' + (tree.root.blank ? ' blank' : '');
+  if(tree.root.blank){
+    rootDiv.innerHTML = `<input type="text" placeholder="..." data-level="root" autocomplete="off">`;
+  } else {
+    rootDiv.textContent = tree.root.label;
+  }
+  treeContainer.appendChild(rootDiv);
+
+  const level1Div = document.createElement('div');
+  level1Div.className = 'tree-level';
+  tree.level1.forEach((node, i) => {
+    const nodeDiv = document.createElement('div');
+    nodeDiv.className = 'tree-node' + (node.blank ? ' blank' : '');
+    if(node.blank){
+      nodeDiv.innerHTML = `<input type="text" placeholder="..." data-level="1" data-idx="${i}" autocomplete="off">`;
+    } else {
+      nodeDiv.textContent = node.label;
+    }
+    level1Div.appendChild(nodeDiv);
+  });
+  treeContainer.appendChild(level1Div);
+
+  const level2Div = document.createElement('div');
+  level2Div.className = 'tree-level';
+  tree.level2.forEach((node, i) => {
+    const nodeDiv = document.createElement('div');
+    nodeDiv.className = 'tree-node' + (node.blank ? ' blank' : '');
+    if(node.blank){
+      nodeDiv.innerHTML = `<input type="text" placeholder="..." data-level="2" data-idx="${i}" autocomplete="off">`;
+    } else {
+      nodeDiv.textContent = node.label;
+    }
+    level2Div.appendChild(nodeDiv);
+  });
+  treeContainer.appendChild(level2Div);
+
+  container.appendChild(treeContainer);
+
+  const checkBtn = document.createElement('button');
+  checkBtn.className = 'btn-main';
+  checkBtn.style.marginTop = '16px';
+  checkBtn.textContent = '✓ Проверить';
+  checkBtn.addEventListener('click', () => checkTreeSchema(q));
+  container.appendChild(checkBtn);
+}
+
+function checkTreeSchema(q){
+  const blanks = [];
+  if(q.tree.root.blank) blanks.push({ element: document.querySelector('.tree-node.blank input[data-level="root"]'), correct: q.tree.root.correct || q.tree.root.label });
+  document.querySelectorAll('.tree-node.blank input[data-level="1"]').forEach((inp, i) => {
+    blanks.push({ element: inp, correct: q.tree.level1[i].correct || q.tree.level1[i].label });
+  });
+  document.querySelectorAll('.tree-node.blank input[data-level="2"]').forEach((inp, i) => {
+    blanks.push({ element: inp, correct: q.tree.level2[i].correct || q.tree.level2[i].label });
+  });
+
+  let correctCount = 0;
+  const userValues = [];
+  blanks.forEach(({element, correct}) => {
+    const userVal = normalize(element.value);
+    userValues.push(userVal);
+    const nodeDiv = element.closest('.tree-node');
+    if(userVal === normalize(correct)){
+      nodeDiv.classList.add('correct');
+      correctCount++;
+    } else {
+      nodeDiv.classList.add('wrong');
+    }
+    element.disabled = true;
+  });
+
+  const isCorrect = correctCount === blanks.length;
+  state.answers[q.id] = { user: userValues, correct: isCorrect };
+
+  if(!isCorrect){
+    const correctValues = blanks.map(b => b.correct);
+    state.mistakes.push({ questionId: q.id, type: q.type, title: q.title, userAnswer: userValues.join(', '), correctAnswer: correctValues.join(', '), explanation: q.explanation });
+  }
+
+  showFeedback(isCorrect ? 'ok' : 'bad', isCorrect ? '✓ Схема заполнена верно!' : `✗ Верно ${correctCount} из ${blanks.length}. Правильные ответы: ${blanks.map(b => b.correct).join(', ')}. ${q.explanation}`);
+  updateNavButtons();
+}
+
+/* ===== Фидбек ===== */
+function showFeedback(type, message){
+  const container = $('#taskContainer');
+  const existing = container.querySelector('.feedback');
+  if(existing) existing.remove();
+  const fb = document.createElement('div');
+  fb.className = 'feedback ' + type;
+  fb.textContent = message;
+  container.appendChild(fb);
+}
+
+/* ===== Навигация ===== */
+$('#btnPrev').addEventListener('click', () => {
+  if(state.currentIndex > 0){ state.currentIndex--; renderTask(); }
+});
+$('#btnNext').addEventListener('click', () => {
+  if(state.currentIndex < state.questions.length - 1){ state.currentIndex++; renderTask(); }
+  else { finishTest(); }
+});
+$('#btnSkip').addEventListener('click', () => {
+  const q = state.questions[state.currentIndex];
+  if(!state.answers[q.id]){
+    state.answers[q.id] = { skipped: true };
+    state.mistakes.push({ questionId: q.id, type: q.type, title: q.title, userAnswer: '(пропущено)', correctAnswer: '—', explanation: q.explanation || '' });
+  }
+  if(state.currentIndex < state.questions.length - 1){ state.currentIndex++; renderTask(); }
+  else { finishTest(); }
+});
+
+function triggerCheck(){
+  const q = state.questions[state.currentIndex];
+  if(!q || state.answers[q.id]) return;
+  if(q.type === 'fill-blanks') checkFillBlanks(q);
+  else if(q.type === 'multiple-choice') checkMultipleChoice(q);
+  else if(q.type === 'matching') checkMatching(q);
+  else if(q.type === 'ordering') {
+    const orderContainer = document.querySelector('.order-container');
+    if(orderContainer) checkOrdering(q, orderContainer);
+  }
+  else if(q.type === 'negation') checkNegation(q);
+  else if(q.type === 'tree-schema') checkTreeSchema(q);
+}
+
+$('#btnCheck').addEventListener('click', triggerCheck);
+
+/* ===== Enter для проверки ===== */
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Enter' && !e.ctrlKey && !e.metaKey){
+    const tag = document.activeElement && document.activeElement.tagName;
+    const isInput = tag === 'INPUT' || tag === 'TEXTAREA' || (document.activeElement && document.activeElement.isContentEditable);
+    const q = state.questions[state.currentIndex];
+    if(q && !state.answers[q.id] && !isInput){
+      e.preventDefault();
+      triggerCheck();
+    }
+  }
+  if(e.key === 'ArrowLeft' && state.currentIndex > 0){
+    const q = state.questions[state.currentIndex];
+    if(state.answers[q.id]){ state.currentIndex--; renderTask(); }
+  }
+  if(e.key === 'ArrowRight'){
+    const q = state.questions[state.currentIndex];
+    if(state.answers[q.id]){
+      if(state.currentIndex < state.questions.length - 1){ state.currentIndex++; renderTask(); }
+      else { finishTest(); }
+    }
+  }
+});
+
+/* ===== Завершение ===== */
+function finishTest(){
+  const total = state.questions.length;
+  const answered = Object.keys(state.answers).filter(id => !state.answers[id].skipped).length;
+  const correct = Object.values(state.answers).filter(a => a.correct).length;
+  const skipped = Object.values(state.answers).filter(a => a.skipped).length;
+  const wrong = answered - correct;
+  const accuracy = answered > 0 ? Math.round(correct/answered*100) : 0;
+
+  const result = {
+    id: 'r'+Date.now(), name: state.studentName || 'Аноним', mode: state.mode,
+    date: new Date().toISOString(), total, answered, correct, wrong, skipped, accuracy,
+    mistakes: state.mistakes
+  };
+
+  const results = loadResults();
+  results.push(result);
+  saveResults(results);
+
+  const mistakes = loadMistakes();
+  state.mistakes.forEach(m => mistakes.push({...m, playerName: state.studentName || 'Аноним', date: result.date}));
+  saveMistakes(mistakes);
+
+  const best = loadBest();
+  const blockKey = state.mode.startsWith('block') ? state.mode : 'all';
+  if(!best[blockKey] || accuracy > best[blockKey].accuracy){
+    best[blockKey] = { accuracy, date: result.date, name: state.studentName || 'Аноним' };
+    saveBest(best);
+  }
+
+  showResultScreen(result);
+}
+
+function showResultScreen(result){
+  animateFlask(result.accuracy);
+  $('#finalScore').textContent = result.accuracy + '%';
+  $('#finalLabel').textContent = `точность · ${result.correct} из ${result.answered}`;
+
+  $('#statsContainer').innerHTML = `
+    <div>✅ Правильных ответов: <b>${result.correct}</b></div>
+    <div>❌ Ошибок: <b>${result.wrong}</b></div>
+    <div>⏭ Пропущено: <b>${result.skipped}</b></div>
+    <div>📊 Всего заданий: <b>${result.total}</b></div>
+    <div>🎯 Режим: <b>${getModeName(result.mode)}</b></div>
+  `;
+
+  const achievements = [];
+  if(result.accuracy === 100 && result.answered >= 5) achievements.push('🏆 Без ошибок');
+  if(result.accuracy >= 80) achievements.push('⭐ Отличный результат');
+  if(result.accuracy >= 60) achievements.push('✓ Хороший результат');
+  if(result.answered === result.total) achievements.push('📚 Все задания выполнены');
+
+  if(achievements.length > 0){
+    $('#achievementsCard').style.display = 'block';
+    $('#achievementsContainer').innerHTML = achievements.map(a => `<span class="achievement">${a}</span>`).join('');
+  } else {
+    $('#achievementsCard').style.display = 'none';
+  }
+
+  $('#sendStatus').textContent = '';
+  showScreen('screen-result');
+}
+
+function animateFlask(percent){
+  const liquid = $('#liquidRect');
+  const maxHeight = 250;
+  const targetHeight = (percent/100)*maxHeight;
+  const duration = 1500;
+  const startTime = performance.now();
+
+  function animate(currentTime){
+    const elapsed = currentTime - startTime;
+    const progress = Math.min(elapsed/duration, 1);
+    const eased = 1 - Math.pow(1-progress, 3);
+    const currentHeight = targetHeight * eased;
+    liquid.setAttribute('y', 270 - currentHeight);
+    liquid.setAttribute('height', currentHeight);
+    if(progress < 1) requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+}
+
+function getModeName(mode){
+  const names = {
+    'all-random': 'Все задания (случайный порядок)',
+    'all-count': 'Случайные задания',
+    'block1': 'Блок 1: Основы',
+    'block2': 'Блок 2: Фонетические навыки и типология',
+    'block3': 'Блок 3: Формирование навыков',
+    'block4': 'Блок 4: Фонетическая зарядка'
+  };
+  return names[mode] || mode;
+}
+
+/* ===== Отправка ===== */
+$('#btnSend').addEventListener('click', () => {
+  const results = loadResults();
+  const lastResult = results[results.length - 1];
+  if(!lastResult) return;
+  const statusEl = $('#sendStatus');
+  statusEl.textContent = 'Отправка...';
+  statusEl.style.color = 'var(--text-muted)';
+
+  const lines = [
+    'Результаты теста: Формирование фонетических навыков',
+    'Имя: ' + lastResult.name,
+    'Дата: ' + new Date(lastResult.date).toLocaleString('ru-RU'),
+    'Режим: ' + getModeName(lastResult.mode),
+    'Точность: ' + lastResult.accuracy + '%',
+    'Правильных: ' + lastResult.correct + ' из ' + lastResult.answered,
+    'Ошибок: ' + lastResult.wrong,
+    'Пропущено: ' + lastResult.skipped,
+    '', '=== ОШИБКИ ==='
+  ];
+
+  if(lastResult.mistakes.length === 0){
+    lines.push('Ошибок нет!');
+  } else {
+    lastResult.mistakes.forEach((m,i) => {
+      lines.push(`${i+1}. ${m.title}`);
+      lines.push(`   Ответ ученика: ${m.userAnswer}`);
+      lines.push(`   Правильный ответ: ${m.correctAnswer}`);
+      if(m.explanation) lines.push(`   Объяснение: ${m.explanation}`);
+    });
+  }
+
+  const payload = {
+    access_key: WEB3FORMS_KEY,
+    subject: `Результаты теста — ${lastResult.name} — ${lastResult.accuracy}%`,
+    from_name: lastResult.name,
+    email: TEACHER_EMAIL,
+    'Имя': lastResult.name,
+    'Дата': new Date(lastResult.date).toLocaleString('ru-RU'),
+    'Режим': getModeName(lastResult.mode),
+    'Точность': lastResult.accuracy + '%',
+    'Правильных': lastResult.correct + ' из ' + lastResult.answered,
+    'Ошибок': lastResult.wrong,
+    'Детали': lines.join('\n')
+  };
+
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+  .then(r => r.json())
+  .then(data => {
+    if(data.success){
+      statusEl.textContent = '✅ Результаты отправлены!';
+      statusEl.style.color = 'var(--gold)';
+    } else throw new Error('Ошибка');
+  })
+  .catch(err => {
+    statusEl.textContent = '⚠ Ошибка отправки. Результаты сохранены локально.';
+    statusEl.style.color = 'var(--rose)';
+  });
+});
+
+/* ===== Работа над ошибками ===== */
+$('#btnReview').addEventListener('click', () => {
+  const mistakes = loadMistakes();
+  const container = $('#reviewContainer');
+  container.innerHTML = '';
+  if(mistakes.length === 0){
+    $('#reviewEmpty').classList.remove('hidden');
+  } else {
+    $('#reviewEmpty').classList.add('hidden');
+    mistakes.slice(-20).reverse().forEach((m,i) => {
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.style.marginBottom = '10px';
+      div.innerHTML = `
+        <b style="color:var(--text-title);">${i+1}. ${m.title}</b><br>
+        <small style="color:var(--text-muted);">Ваш ответ: ${m.userAnswer}</small><br>
+        <small style="color:var(--gold);">Правильно: ${m.correctAnswer}</small><br>
+        ${m.explanation ? `<small style="color:var(--text-main);">💡 ${m.explanation}</small>` : ''}
+      `;
+      container.appendChild(div);
+    });
+  }
+  showScreen('screen-review');
+});
+$('#btnBackFromReview').addEventListener('click', () => showScreen('screen-start'));
+$('#btnReviewFromResult').addEventListener('click', () => $('#btnReview').click());
+
+/* ===== Рейтинг ===== */
+$('#btnRating').addEventListener('click', () => {
+  const results = loadResults();
+  const tbody = $('#ratingTable tbody');
+  tbody.innerHTML = '';
+  if(results.length === 0){
+    $('#ratingEmpty').classList.remove('hidden');
+  } else {
+    $('#ratingEmpty').classList.add('hidden');
+    const sorted = results.slice().sort((a,b) => b.accuracy - a.accuracy);
+    sorted.forEach((r,i) => {
+      const tr = document.createElement('tr');
+      if(i===0) tr.classList.add('top1');
+      else if(i===1) tr.classList.add('top2');
+      else if(i===2) tr.classList.add('top3');
+      tr.innerHTML = `
+        <td>${i+1}</td><td>${r.name}</td><td>${getModeName(r.mode)}</td>
+        <td>${r.accuracy}%</td><td>${new Date(r.date).toLocaleDateString('ru-RU')}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+  showScreen('screen-rating');
+});
+$('#btnBackFromRating').addEventListener('click', () => showScreen('screen-start'));
+
+/* ===== Как пользоваться ===== */
+$('#btnHowto').addEventListener('click', () => showScreen('screen-howto'));
+$('#btnBackFromHowto').addEventListener('click', () => showScreen('screen-start'));
+
+/* ===== Переключатель темы ===== */
+$('#themeToggle').addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-theme') || 'light';
+  const next = current === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  $('#themeToggle').textContent = next === 'light' ? '🌙' : '☀️';
+  saveTheme(next);
+});
+
+/* ===== Выбор режима ===== */
+$$('[data-mode]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const mode = btn.dataset.mode;
+    if(mode === 'all-count'){
+      showScreen('screen-count');
+    } else {
+      state.studentName = $('#studentName').value.trim();
+      state.mode = mode;
+      state.questions = prepareQuestions(mode);
+      state.currentIndex = 0;
+      state.answers = {};
+      state.mistakes = [];
+      state.startTime = Date.now();
+      showScreen('screen-task');
+      renderTask();
+    }
+  });
+});
+
+$$('[data-count]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const count = parseInt(btn.dataset.count);
+    state.studentName = $('#studentName').value.trim();
+    state.mode = 'all-count';
+    state.questions = prepareQuestions('all-count', count);
+    state.currentIndex = 0;
+    state.answers = {};
+    state.mistakes = [];
+    state.startTime = Date.now();
+    showScreen('screen-task');
+    renderTask();
+  });
+});
+
+$('#btnBackToStart').addEventListener('click', () => showScreen('screen-start'));
+$('#btnRetry').addEventListener('click', () => {
+  state.currentIndex = 0;
+  state.answers = {};
+  state.mistakes = [];
+  state.startTime = Date.now();
+  showScreen('screen-task');
+  renderTask();
+});
+$('#btnHome').addEventListener('click', () => showScreen('screen-start'));
+
+/* ===== Преподаватель ===== */
+$('#btnTeacher').addEventListener('click', () => showScreen('screen-login'));
+$('#btnCancelLogin').addEventListener('click', () => showScreen('screen-start'));
+$('#btnLogin').addEventListener('click', () => {
+  if($('#pw').value === TEACHER_PASSWORD){
+    renderTeacherPanel();
+    showScreen('screen-teacher');
+  } else {
+    $('#loginMsg').textContent = 'Неверный пароль';
+  }
+});
+$('#pw').addEventListener('keydown', (e) => { if(e.key === 'Enter') $('#btnLogin').click(); });
+$('#btnExitTeacher').addEventListener('click', () => showScreen('screen-start'));
+
+function renderTeacherPanel(){
+  const results = loadResults();
+  const tbody = $('#teacherTable tbody');
+  tbody.innerHTML = '';
+  if(results.length === 0){
+    $('#teacherEmpty').classList.remove('hidden');
+  } else {
+    $('#teacherEmpty').classList.add('hidden');
+    results.slice().reverse().forEach(r => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${new Date(r.date).toLocaleString('ru-RU')}</td>
+        <td>${r.name}</td><td>${getModeName(r.mode)}</td>
+        <td>${r.accuracy}%</td><td>${r.correct}</td><td>${r.total}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+}
+
+$('#btnCsv').addEventListener('click', () => {
+  const results = loadResults();
+  if(results.length === 0){ alert('Нет результатов'); return; }
+  const head = ['Дата','Имя','Режим','Точность','Правильных','Всего','Ошибок','Пропущено'];
+  const rows = results.map(r => [
+    new Date(r.date).toLocaleString('ru-RU'), r.name, getModeName(r.mode),
+    r.accuracy+'%', r.correct, r.total, r.wrong, r.skipped
+  ]);
+  const csv = [head, ...rows].map(row => row.map(v => `"${v}"`).join(';')).join('\r\n');
+  const blob = new Blob(['\ufeff'+csv], {type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'results_'+new Date().toISOString().slice(0,10)+'.csv';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+$('#btnClear').addEventListener('click', () => {
+  if(confirm('Удалить все результаты?')){
+    saveResults([]); saveMistakes([]); saveBest({});
+    renderTeacherPanel();
+  }
+});
+
+/* ===== Инициализация темы ===== */
+const savedTheme = loadTheme();
+document.documentElement.setAttribute('data-theme', savedTheme);
+$('#themeToggle').textContent = savedTheme === 'light' ? '🌙' : '☀️';
+
+showScreen('screen-start');
+</script>
+</body>
+</html>
