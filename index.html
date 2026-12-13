@@ -8,9 +8,11 @@
 :root{
   --lavender:#F7D9FC; --gold:#FAB940; --rose:#C2286B;
   --bordeaux:#5B1C2E; --amethyst:#25104D;
+  --block1-bg: rgba(247,217,252,.3); --block1-border: #F7D9FC;
+  --block2-bg: rgba(250,185,64,.2); --block2-border: #FAB940;
+  --block3-bg: rgba(194,40,107,.15); --block3-border: #C2286B;
 }
 
-/* ===== СВЕТЛАЯ ТЕМА (по умолчанию) ===== */
 [data-theme="light"]{
   --bg: linear-gradient(135deg, #F7D9FC 0%, #FFF5F9 50%, #FFF9E6 100%);
   --card-bg: #FFFFFF;
@@ -61,7 +63,6 @@
   --shadow: 0 6px 20px rgba(37,16,77,.1);
 }
 
-/* ===== ТЁМНАЯ ТЕМА ===== */
 [data-theme="dark"]{
   --bg: linear-gradient(135deg,#25104D 0%,#5B1C2E 50%,#25104D 100%);
   --card-bg: #3A1540;
@@ -110,6 +111,9 @@
   --table-row-border: rgba(247,217,252,.15);
   --table-me: rgba(194,40,107,.2);
   --shadow: 0 6px 20px rgba(0,0,0,.35);
+  --block1-bg: rgba(247,217,252,.1); --block1-border: #F7D9FC;
+  --block2-bg: rgba(250,185,64,.1); --block2-border: #FAB940;
+  --block3-bg: rgba(194,40,107,.1); --block3-border: #C2286B;
 }
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -275,24 +279,117 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold);}
 .neg-slot.wrong{background:rgba(224,112,112,.3);border-color:#E07070;color:#8B1A1A;}
 [data-theme="dark"] .neg-slot.wrong{color:#FFD6D6;}
 
-.tree-container{padding:16px;background:var(--tree-bg);border-radius:12px;overflow-x:auto;border:1px solid var(--card-border);}
-.tree-node{
-  display:inline-flex;flex-direction:column;align-items:center;
-  padding:10px 14px;background:var(--tree-node-bg);border:2px solid var(--rose);
-  border-radius:10px;margin:6px;transition:all .15s;min-width:120px;text-align:center;font-size:.92rem;color:var(--text-main);
+/* ===== НОВАЯ СТРУКТУРА СХЕМЫ ДЛЯ МОБИЛЬНЫХ ===== */
+.tree-container{
+  padding:16px;
+  background:var(--tree-bg);
+  border-radius:12px;
+  border:1px solid var(--card-border);
 }
-.tree-node.blank{border-style:dashed;background:var(--tree-node-blank);}
-.tree-node.blank input{
-  background:var(--input-bg);border:1px solid var(--gold);color:var(--input-text);
-  padding:6px 8px;border-radius:6px;width:100%;text-align:center;font-size:.9rem;
+
+.tree-root{
+  text-align:center;
+  margin-bottom:20px;
 }
-.tree-node.blank input::placeholder{color:var(--input-placeholder);}
-.tree-node.filled{background:rgba(250,185,64,.15);border-color:var(--gold);}
-.tree-node.correct{background:rgba(107,175,107,.2);border-color:#6BAF6B;}
-.tree-node.wrong{background:rgba(224,112,112,.2);border-color:#E07070;}
-.tree-children{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-top:12px;border-top:2px solid var(--rose);margin-top:8px;position:relative;}
-.tree-children::before{content:'';position:absolute;top:-12px;left:50%;width:2px;height:12px;background:var(--rose);}
-.tree-level{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0;}
+
+.tree-root-node{
+  display:inline-block;
+  padding:12px 20px;
+  background:var(--tree-node-bg);
+  border:2px solid var(--rose);
+  border-radius:10px;
+  font-weight:700;
+  font-size:1rem;
+  color:var(--text-main);
+}
+
+.tree-branch{
+  margin-bottom:16px;
+  border-radius:12px;
+  padding:12px;
+  border-left:4px solid;
+}
+
+.tree-branch-1{
+  background:var(--block1-bg);
+  border-left-color:var(--block1-border);
+}
+
+.tree-branch-2{
+  background:var(--block2-bg);
+  border-left-color:var(--block2-border);
+}
+
+.tree-branch-3{
+  background:var(--block3-bg);
+  border-left-color:var(--block3-border);
+}
+
+.tree-level2-node{
+  padding:10px 14px;
+  background:var(--tree-node-bg);
+  border:2px solid var(--rose);
+  border-radius:10px;
+  font-weight:700;
+  font-size:.95rem;
+  color:var(--text-main);
+  margin-bottom:10px;
+}
+
+.tree-level3-list{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding-left:16px;
+}
+
+.tree-level3-node{
+  padding:8px 12px;
+  background:var(--tree-node-bg);
+  border:2px solid var(--rose);
+  border-radius:8px;
+  font-size:.9rem;
+  color:var(--text-main);
+}
+
+.tree-node.blank{
+  border-style:dashed;
+  background:var(--tree-node-blank);
+}
+
+.tree-node.blank input,
+.tree-level2-node.blank input,
+.tree-level3-node.blank input{
+  background:var(--input-bg);
+  border:1px solid var(--gold);
+  color:var(--input-text);
+  padding:6px 10px;
+  border-radius:6px;
+  width:100%;
+  text-align:center;
+  font-size:.9rem;
+  font-weight:600;
+}
+
+.tree-node.blank input::placeholder,
+.tree-level2-node.blank input::placeholder,
+.tree-level3-node.blank input::placeholder{
+  color:var(--input-placeholder);
+}
+
+.tree-node.correct,
+.tree-level2-node.correct,
+.tree-level3-node.correct{
+  background:rgba(107,175,107,.2);
+  border-color:#6BAF6B;
+}
+
+.tree-node.wrong,
+.tree-level2-node.wrong,
+.tree-level3-node.wrong{
+  background:rgba(224,112,112,.2);
+  border-color:#E07070;
+}
 
 .feedback{padding:14px;border-radius:12px;margin-top:16px;font-weight:600;animation:slideIn .3s;}
 @keyframes slideIn{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
@@ -322,6 +419,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold);}
   .match-container{grid-template-columns:1fr;}
   h1{font-size:1.4rem;}
   .flask-svg{width:160px;height:240px;}
+  .tree-branch{padding:10px;}
+  .tree-level3-list{padding-left:12px;}
 }
 </style>
 </head>
@@ -1256,48 +1355,63 @@ function checkNegation(q){
   updateNavButtons();
 }
 
-/* ===== Задание 6: схемы (с клавиатуры) ===== */
+/* ===== Задание 6: схемы (вертикальная структура с цветовыми блоками) ===== */
 function renderTreeSchema(container, q){
   const treeContainer = document.createElement('div');
   treeContainer.className = 'tree-container';
   const tree = q.tree;
 
+  // Корень
   const rootDiv = document.createElement('div');
-  rootDiv.className = 'tree-node' + (tree.root.blank ? ' blank' : '');
+  rootDiv.className = 'tree-root';
+  const rootNode = document.createElement('div');
+  rootNode.className = 'tree-root-node' + (tree.root.blank ? ' blank' : '');
   if(tree.root.blank){
-    rootDiv.innerHTML = `<input type="text" placeholder="..." data-level="root" autocomplete="off">`;
+    rootNode.innerHTML = `<input type="text" placeholder="..." data-level="root" autocomplete="off">`;
   } else {
-    rootDiv.textContent = tree.root.label;
+    rootNode.textContent = tree.root.label;
   }
+  rootDiv.appendChild(rootNode);
   treeContainer.appendChild(rootDiv);
 
-  const level1Div = document.createElement('div');
-  level1Div.className = 'tree-level';
+  // Уровень 1 (ветви с цветовыми блоками)
+  const branchColors = ['tree-branch-1', 'tree-branch-2', 'tree-branch-3'];
+  
   tree.level1.forEach((node, i) => {
-    const nodeDiv = document.createElement('div');
-    nodeDiv.className = 'tree-node' + (node.blank ? ' blank' : '');
+    const branch = document.createElement('div');
+    branch.className = `tree-branch ${branchColors[i % 3]}`;
+    
+    const level2Node = document.createElement('div');
+    level2Node.className = 'tree-level2-node' + (node.blank ? ' blank' : '');
     if(node.blank){
-      nodeDiv.innerHTML = `<input type="text" placeholder="..." data-level="1" data-idx="${i}" autocomplete="off">`;
+      level2Node.innerHTML = `<input type="text" placeholder="..." data-level="1" data-idx="${i}" autocomplete="off">`;
     } else {
-      nodeDiv.textContent = node.label;
+      level2Node.textContent = node.label;
     }
-    level1Div.appendChild(nodeDiv);
-  });
-  treeContainer.appendChild(level1Div);
-
-  const level2Div = document.createElement('div');
-  level2Div.className = 'tree-level';
-  tree.level2.forEach((node, i) => {
-    const nodeDiv = document.createElement('div');
-    nodeDiv.className = 'tree-node' + (node.blank ? ' blank' : '');
-    if(node.blank){
-      nodeDiv.innerHTML = `<input type="text" placeholder="..." data-level="2" data-idx="${i}" autocomplete="off">`;
-    } else {
-      nodeDiv.textContent = node.label;
+    branch.appendChild(level2Node);
+    
+    // Уровень 2 (дочерние элементы)
+    const children = tree.level2.filter(child => child.parent === i);
+    if(children.length > 0){
+      const level3List = document.createElement('div');
+      level3List.className = 'tree-level3-list';
+      
+      children.forEach((child, j) => {
+        const level3Node = document.createElement('div');
+        level3Node.className = 'tree-level3-node' + (child.blank ? ' blank' : '');
+        if(child.blank){
+          level3Node.innerHTML = `<input type="text" placeholder="..." data-level="2" data-idx="${i}-${j}" autocomplete="off">`;
+        } else {
+          level3Node.textContent = child.label;
+        }
+        level3List.appendChild(level3Node);
+      });
+      
+      branch.appendChild(level3List);
     }
-    level2Div.appendChild(nodeDiv);
+    
+    treeContainer.appendChild(branch);
   });
-  treeContainer.appendChild(level2Div);
 
   container.appendChild(treeContainer);
 
@@ -1311,12 +1425,13 @@ function renderTreeSchema(container, q){
 
 function checkTreeSchema(q){
   const blanks = [];
-  if(q.tree.root.blank) blanks.push({ element: document.querySelector('.tree-node.blank input[data-level="root"]'), correct: q.tree.root.correct || q.tree.root.label });
-  document.querySelectorAll('.tree-node.blank input[data-level="1"]').forEach((inp, i) => {
+  if(q.tree.root.blank) blanks.push({ element: document.querySelector('.tree-root-node.blank input[data-level="root"]'), correct: q.tree.root.correct || q.tree.root.label });
+  document.querySelectorAll('.tree-level2-node.blank input[data-level="1"]').forEach((inp, i) => {
     blanks.push({ element: inp, correct: q.tree.level1[i].correct || q.tree.level1[i].label });
   });
-  document.querySelectorAll('.tree-node.blank input[data-level="2"]').forEach((inp, i) => {
-    blanks.push({ element: inp, correct: q.tree.level2[i].correct || q.tree.level2[i].label });
+  document.querySelectorAll('.tree-level3-node.blank input[data-level="2"]').forEach((inp, i) => {
+    const [parentIdx, childIdx] = inp.dataset.idx.split('-').map(Number);
+    blanks.push({ element: inp, correct: q.tree.level2.filter(c => c.parent === parentIdx)[childIdx].correct || q.tree.level2.filter(c => c.parent === parentIdx)[childIdx].label });
   });
 
   let correctCount = 0;
@@ -1324,7 +1439,7 @@ function checkTreeSchema(q){
   blanks.forEach(({element, correct}) => {
     const userVal = normalize(element.value);
     userValues.push(userVal);
-    const nodeDiv = element.closest('.tree-node');
+    const nodeDiv = element.closest('.tree-root-node, .tree-level2-node, .tree-level3-node');
     if(userVal === normalize(correct)){
       nodeDiv.classList.add('correct');
       correctCount++;
